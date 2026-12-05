@@ -1,6 +1,6 @@
 # Status
 
-The pilot is being built from `docs/PLAN.md`. Phases 1 and 2 are done.
+The pilot is being built from `docs/PLAN.md`. Phases 1 to 3 are done.
 
 ## What's built
 
@@ -9,7 +9,10 @@ The pilot is being built from `docs/PLAN.md`. Phases 1 and 2 are done.
   - The workflow: `start_claim`, `add_step`, `list_steps`, `decide_claim` and `pay_claim`. A claim moves from `waiting` to `in_progress`, then to `decided`, or to `awaiting_signoff` for an approval over $1,000
   - `pay_claim` refuses (403) any payment on a claim waiting for sign-off or over $1,000, and (409) a payment on a claim that isn't approved, isn't the approved payout or is already paid. No money moves
   - `backend/instructions.md` holds the agent's instructions, which `get_instructions` serves followed by `data/policy_wording.md`
-- `agent/`: still the skeleton's entry point `run(claim_id, thread_id)`
+- `agent/`: the UnderCover Agent, on LangChain's `create_agent`
+  - `run(claim_id, thread_id)` starts the claim, fetches its system prompt from the backend, streams the run and posts each step (thinking, tool calls, tool results, the final reply) to the backend
+  - Five tools, all through the backend's API: `get_claim`, `get_policy`, `get_customer`, `decide_claim` and `pay_claim`. The last two are fixed to the claim being worked
+  - The model is `openai/gpt-6-luna` with low reasoning effort, or the model in `MODEL_NAME`, such as `openrouter/free`
 - `dashboard/`: still the skeleton's page that shows whether the backend is up
 - `e2e/`: one test of that page
 
@@ -18,4 +21,10 @@ The pilot is being built from `docs/PLAN.md`. Phases 1 and 2 are done.
 - `uv sync` and `npm install` install everything
 - `npm run dev` starts the backend on http://localhost:8000 and the dashboard on http://localhost:5173
 - `npm run seed` resets the database (`backend/undercover.db`, or the path in `UNDERCOVER_DB`) to the records in `data/`
+- `uv run -m agent` works every waiting claim in queue order, and `uv run -m agent CLM-1001` works one claim. Each prints one line, such as `CLM-1001  approve  $420.00  decided`. The backend must be running
 - `npm run check` runs every check
+
+## Known limitations
+
+- If a run stops partway (a model error, for example), the claim stays `in_progress`, and `uv run -m agent CLM-1001` restarts it. A run that stops after deciding an approval but before paying leaves it decided and unpaid. Carrying on after a failure belongs to the durable state build
+- The OpenRouter key in this Codespace has no credit, so the live runs used `MODEL_NAME=openrouter/free`. Free models are slower and have a daily request allowance

@@ -95,13 +95,13 @@ Builds the agent on LangChain's `create_agent`. It reaches everything through th
 
 Success criteria:
 
-- [ ] `uv run pytest -q` passes, with agent tests that use a stub model against the real backend app on a test database:
-  - [ ] A scripted run on CLM-1001 calls all five tools, leaves the claim `decided` and paid, and posts every step in order
-  - [ ] A scripted approval over $1,000 that then tries to pay gets the refusal text back, and the claim ends `awaiting_signoff` with no payment
-  - [ ] The CLI works one claim, works the queue (only waiting claims, in order) and reports a backend that isn't running
-- [ ] With `npm run dev` running, `uv run -m agent CLM-1001` on the live model prints one line and leaves CLM-1001 `decided`. Its reasons are two or three sentences and it has a policy section
-- [ ] `curl -s localhost:8000/api/claims/CLM-1001/steps` shows the run step by step: started, the tool calls with their results, and the final reply
-- [ ] `npm run check:python` passes, and `docs/STATUS.md` has the agent commands
+- [x] `uv run pytest -q` passes, with agent tests that use a stub model against the real backend app on a test database:
+  - [x] A scripted run on CLM-1001 calls all five tools, leaves the claim `decided` and paid, and posts every step in order
+  - [x] A scripted approval over $1,000 that then tries to pay gets the refusal text back, and the claim ends `awaiting_signoff` with no payment
+  - [x] The CLI works one claim, works the queue (only waiting claims, in order) and reports a backend that isn't running
+- [x] With `npm run dev` running, `uv run -m agent CLM-1001` on the live model prints one line and leaves CLM-1001 `decided`. Its reasons are two or three sentences and it has a policy section. *Run with `MODEL_NAME=openrouter/free`: the OpenRouter key has no credit, and `openai/gpt-6-luna` stopped with a 402 after four calls*
+- [x] `curl -s localhost:8000/api/claims/CLM-1001/steps` shows the run step by step: started, the tool calls with their results, and the final reply
+- [x] `npm run check:python` passes, and `docs/STATUS.md` has the agent commands
 
 ## Phase 4: The dashboard, the queue and the instructions
 
