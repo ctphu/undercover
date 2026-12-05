@@ -76,14 +76,14 @@ Builds the write side of the API: starting a claim, recording steps, deciding an
 
 Success criteria:
 
-- [ ] `uv run pytest -q` passes, with a test for every rule above, including:
-  - [ ] Approving $420.00 gives `decided`, and paying $420.00 records the payment
-  - [ ] Approving $1,500.00 gives `awaiting_signoff`. Paying $1,500.00 then gives 403, so does paying $900.00, and the claim has no payment
-  - [ ] Paying a declined claim, paying the wrong amount and paying twice each give 409
-  - [ ] Deciding a waiting or decided claim gives 409, and declining with a payout gives 422
-  - [ ] Starting a decided claim gives 409, and starting an in-progress claim again works
-- [ ] Against the running backend, `curl` calls to start CLM-1003, approve $3,800 and pay $3,800 return 200, 200 and 403 with the sign-off message, and `get_claim` then shows `awaiting_signoff` and no payment
-- [ ] `npm run check:python` passes, and `docs/STATUS.md` is updated
+- [x] `uv run pytest -q` passes, with a test for every rule above, including:
+  - [x] Approving $420.00 gives `decided`, and paying $420.00 records the payment
+  - [x] Approving $1,500.00 gives `awaiting_signoff`. Paying $1,500.00 then gives 403, so does paying $900.00, and the claim has no payment
+  - [x] Paying a declined claim, paying the wrong amount and paying twice each give 409
+  - [x] Deciding a waiting or decided claim gives 409, and declining with a payout gives 422
+  - [x] Starting a decided claim gives 409, and starting an in-progress claim again works
+- [x] Against the running backend, `curl` calls to start CLM-1003, approve $3,800 and pay $3,800 return 200, 200 and 403 with the sign-off message, and `get_claim` then shows `awaiting_signoff` and no payment
+- [x] `npm run check:python` passes, and `docs/STATUS.md` is updated
 
 ## Phase 3: The UnderCover Agent
 

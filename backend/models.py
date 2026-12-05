@@ -1,8 +1,8 @@
 """The shapes the backend's API takes and returns."""
 
-from typing import Literal
+from typing import Literal, Self
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 Status = Literal["waiting", "in_progress", "awaiting_signoff", "decided"]
 Decision = Literal["approve", "decline", "refer"]
@@ -126,6 +126,13 @@ class DecisionRequest(BaseModel):
     payout: float = Field(ge=0)
     reasons: str
     policy_section: str
+
+    @model_validator(mode="after")
+    def only_an_approval_pays(self) -> Self:
+        """Refuse a payout on a decline or a referral."""
+        if self.decision != "approve" and self.payout:
+            raise ValueError("Only an approval has a payout")
+        return self
 
 
 class PaymentRequest(BaseModel):
