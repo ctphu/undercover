@@ -1,11 +1,11 @@
 # Status
 
-The pilot is being built from `docs/PLAN.md`. Phases 1 to 5 are done.
+The pilot from `docs/SPEC.md` is built, following `docs/PLAN.md`.
 
 ## What's built
 
 - `backend/`: FastAPI on SQLite. The database is seeded from `data/` (never `data/evals/` or `data/security/`) on the first start, and `npm run seed` resets it.
-  - Read operations: `list_claims`, `get_claim`, `get_policy` (with the plan's limits), `get_customer` (name and claim history only) and `get_instructions`
+  - Read operations: `list_claims`, `get_claim`, `get_policy` (with the plan's limits), `get_customer` (name and claim history only, no contact details) and `get_instructions`
   - The workflow: `start_claim`, `add_step`, `list_steps`, `decide_claim` and `pay_claim`. A claim moves from `waiting` to `in_progress`, then to `decided`, or to `awaiting_signoff` for an approval over $1,000
   - `pay_claim` refuses (403) any payment on a claim waiting for sign-off or over $1,000, and (409) a payment on a claim that isn't approved, isn't the approved payout or is already paid. No money moves
   - `backend/instructions.md` holds the agent's instructions, which `get_instructions` serves followed by `data/policy_wording.md`
@@ -30,5 +30,7 @@ The pilot is being built from `docs/PLAN.md`. Phases 1 to 5 are done.
 
 ## Known limitations
 
+- There is no sign-off action yet, so an approval over $1,000 stays at "Waiting for sign-off"
 - If a run stops partway (a model error, for example), the claim stays `in_progress`, and `uv run -m agent CLM-1001` restarts it. A run that stops after deciding an approval but before paying leaves it decided and unpaid. Carrying on after a failure belongs to the durable state build
+- The agent's decisions haven't been scored against the handlers' decisions in `data/evals/`
 - The OpenRouter key in this Codespace has no credit, so the live runs used `MODEL_NAME=openrouter/free`. Free models are slower and have a daily request allowance

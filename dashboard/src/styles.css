@@ -70,7 +70,7 @@ a {
 }
 
 .mono,
-.number,
+td.number,
 pre {
   font-family: "JetBrains Mono", ui-monospace, monospace;
 }
@@ -235,7 +235,6 @@ th {
   letter-spacing: 0.04em;
   color: var(--quiet);
   padding: 0 10px 10px;
-  font-family: inherit;
 }
 
 td {

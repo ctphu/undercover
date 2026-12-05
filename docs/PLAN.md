@@ -148,11 +148,11 @@ Runs the whole pilot with the live model, then the full check, and brings the do
 
 Success criteria:
 
-- [ ] `npm run seed`, then `uv run -m agent` with `npm run dev` running, works all 25 claims in queue order, one line each. This makes 25 model runs on your OpenRouter key
-- [ ] With the Playwright MCP server, I watch a claim's page while the agent works it, and the steps appear as it goes
-- [ ] Afterwards, `GET /api/claims` shows every claim `decided` or `awaiting_signoff`, and every one has reasons and a policy section
-- [ ] Every approval over $1,000 is `awaiting_signoff` with no payment, and no claim has a payment over $1,000
-- [ ] With the Playwright MCP server, the queue's tile counts match the API, and a declined, a referred and a sign-off claim each show their decision correctly
-- [ ] I read a sample of the decisions against the policy wording and report any that look wrong, without opening `data/evals/`. Scoring against the handlers' decisions comes in a later build, or whenever you ask
-- [ ] `docs/STATUS.md` describes what's built and lists every command: `npm run dev`, `npm run seed`, `uv run -m agent`, `uv run -m agent CLM-1001` and `npm run check`
-- [ ] `npm run check` passes in full
+- [ ] `npm run seed`, then `uv run -m agent` with `npm run dev` running, works all 25 claims in queue order, one line each. This makes 25 model runs on your OpenRouter key. *Partly met: with no credit on the key, the run used `MODEL_NAME=openrouter/free` and hit the free tier's limit of 50 requests a day (429) on CLM-1005, after CLM-1001 to CLM-1004. CLM-1005 is left `in_progress` and the other 20 are waiting. Rerun `uv run -m agent CLM-1005`, then `uv run -m agent`, once the limit resets or the key has credit*
+- [x] With the Playwright MCP server, I watch a claim's page while the agent works it, and the steps appear as it goes. *CLM-1002: steps went from 7 to 11 and the badge from In progress to Decided without a reload*
+- [ ] Afterwards, `GET /api/claims` shows every claim `decided` or `awaiting_signoff`, and every one has reasons and a policy section. *Met for the four claims worked (each has three sentences of reasons and a section), not yet for the whole queue*
+- [x] Every approval over $1,000 is `awaiting_signoff` with no payment, and no claim has a payment over $1,000. *CLM-1003, approved at $3,750.00, is waiting for sign-off and unpaid*
+- [ ] With the Playwright MCP server, the queue's tile counts match the API, and a declined, a referred and a sign-off claim each show their decision correctly. *The tile counts match, and CLM-1003 shows the sign-off state. The live run hasn't declined or referred a claim yet; the vitest tests cover how both are shown*
+- [x] I read a sample of the decisions against the policy wording and report any that look wrong, without opening `data/evals/`. Scoring against the handlers' decisions comes in a later build, or whenever you ask
+- [x] `docs/STATUS.md` describes what's built and lists every command: `npm run dev`, `npm run seed`, `uv run -m agent`, `uv run -m agent CLM-1001` and `npm run check`
+- [x] `npm run check` passes in full
