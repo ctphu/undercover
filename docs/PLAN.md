@@ -34,9 +34,9 @@ These are out of scope by the spec or the brief, or belong to later builds: the 
 
 I ran `npm run check` on the skeleton, and it isn't green yet in this Codespace. These three fixes need your go-ahead:
 
-- [ ] **Ruff picks up `community_contributions/`.** The contribution `community_contributions/msr_sajid/` has its own `pyproject.toml`. Ruff treats that folder as a separate project, so the root `include` doesn't reach it. Its three unformatted files fail `npm run check:python`, and with it the pre-commit hook. The proposed fix is one line in `pyproject.toml` under `[tool.ruff]`: `extend-exclude = ["community_contributions"]`. I tested it on a scratch copy, and `ruff format --check` then passes. `docs/PROCESS.md` says to ask before excluding files from a check. This keeps the check to `backend/` and `agent/`, which is what `include` already intends.
-- [ ] **Chromium's system libraries are missing.** The Playwright test fails to launch the browser (`libatk-1.0.so.0: cannot open shared object file`). The fix is `npx playwright install-deps chromium`, which installs Linux packages with `sudo apt-get`.
-- [ ] **The Playwright MCP server isn't configured.** `docs/PROCESS.md` asks for pages to be checked in the browser with it. Add it with `claude mcp add playwright -- npx @playwright/mcp@latest`, then restart Claude Code.
+- [x] **Ruff picks up `community_contributions/`.** The contribution `community_contributions/msr_sajid/` has its own `pyproject.toml`. Ruff treats that folder as a separate project, so the root `include` doesn't reach it. Its three unformatted files fail `npm run check:python`, and with it the pre-commit hook. The proposed fix is one line in `pyproject.toml` under `[tool.ruff]`: `extend-exclude = ["community_contributions"]`. I tested it on a scratch copy, and `ruff format --check` then passes. `docs/PROCESS.md` says to ask before excluding files from a check. This keeps the check to `backend/` and `agent/`, which is what `include` already intends.
+- [x] **Chromium's system libraries are missing.** The Playwright test fails to launch the browser (`libatk-1.0.so.0: cannot open shared object file`). The fix is `npx playwright install-deps chromium`, which installs Linux packages with `sudo apt-get`.
+- [ ] **The Playwright MCP server isn't configured.** `docs/PROCESS.md` asks for pages to be checked in the browser with it. Add it with `claude mcp add playwright -- npx @playwright/mcp@latest`, then restart Claude Code. *Not added during the build: the browser checks below were made with Playwright scripts that load each page and take screenshots, in place of the MCP server.*
 
 ## Phase 1: The records in the backend
 
@@ -54,16 +54,16 @@ Builds the database and the read side of the API, so the agent and the dashboard
 
 Success criteria:
 
-- [ ] `uv run pytest -q` passes, with tests for seeding, every read operation and a 404 for an unknown claim, policy or customer
-- [ ] A test records every file `seed()` opens and confirms that none is under `data/evals/` or `data/security/`
-- [ ] `curl -s localhost:8000/api/claims` returns 25 claims in order, CLM-1001 to CLM-1025, all `waiting`, and none is CLM-1901
-- [ ] `curl -s localhost:8000/api/claims/CLM-1001` returns the story, three items, four documents and `"status": "waiting"`
-- [ ] `curl -s localhost:8000/api/policies/POL-2001` returns the Premium plan with `"deductible": 50.0` among its limits
-- [ ] `curl -s localhost:8000/api/customers/CUS-3001` returns Maya Patel's earlier claim CLM-0412 and no email, phone, address or date of birth
-- [ ] `curl -s localhost:8000/api/instructions` returns the instructions followed by the heading `# UnderCover Travel Insurance: Policy Wording`
-- [ ] `npm run seed` resets a changed database to 25 waiting claims
-- [ ] `/docs` on the backend lists each operation with its `operation_id`, and no operation has an optional input
-- [ ] `npm run check:python` passes, coverage is at least 80%, and `docs/STATUS.md` is updated
+- [x] `uv run pytest -q` passes, with tests for seeding, every read operation and a 404 for an unknown claim, policy or customer
+- [x] A test records every file `seed()` opens and confirms that none is under `data/evals/` or `data/security/`
+- [x] `curl -s localhost:8000/api/claims` returns 25 claims in order, CLM-1001 to CLM-1025, all `waiting`, and none is CLM-1901
+- [x] `curl -s localhost:8000/api/claims/CLM-1001` returns the story, three items, four documents and `"status": "waiting"`
+- [x] `curl -s localhost:8000/api/policies/POL-2001` returns the Premium plan with `"deductible": 50.0` among its limits
+- [x] `curl -s localhost:8000/api/customers/CUS-3001` returns Maya Patel's earlier claim CLM-0412 and no email, phone, address or date of birth
+- [x] `curl -s localhost:8000/api/instructions` returns the instructions followed by the heading `# UnderCover Travel Insurance: Policy Wording`
+- [x] `npm run seed` resets a changed database to 25 waiting claims
+- [x] `/docs` on the backend lists each operation with its `operation_id`, and no operation has an optional input
+- [x] `npm run check:python` passes, coverage is at least 80%, and `docs/STATUS.md` is updated
 
 ## Phase 2: The workflow and the sign-off rule
 
