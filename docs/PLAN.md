@@ -116,12 +116,12 @@ Builds the dashboard's frame in UnderCover's brand, with the queue and the read-
 
 Success criteria:
 
-- [ ] `vitest` tests cover the queue, the tiles, the badges, the formatting, the routing, the instructions page and the backend-down notice, and `npm run check:ts` passes with coverage of at least 80%
-- [ ] `npm run e2e` passes while `npm run dev` is also running, which shows the tests use their own servers and database
-- [ ] With the Playwright MCP server, `http://localhost:5173` shows 25 claims in order with "Waiting" badges and the tile counts. It also shows the fonts and colors from `docs/BRAND.md` in light and dark mode
-- [ ] Clicking "Agent instructions" shows the instructions and the policy wording, and there's nothing to edit
-- [ ] Stopping the backend shows the "backend isn't responding" notice
-- [ ] `docs/STATUS.md` is updated
+- [x] `vitest` tests cover the queue, the tiles, the badges, the formatting, the routing, the instructions page and the backend-down notice, and `npm run check:ts` passes with coverage of at least 80%
+- [x] `npm run e2e` passes while `npm run dev` is also running, which shows the tests use their own servers and database
+- [x] With the Playwright MCP server, `http://localhost:5173` shows 25 claims in order with "Waiting" badges and the tile counts. It also shows the fonts and colors from `docs/BRAND.md` in light and dark mode
+- [x] Clicking "Agent instructions" shows the instructions and the policy wording, and there's nothing to edit
+- [x] Stopping the backend shows the "backend isn't responding" notice
+- [x] `docs/STATUS.md` is updated
 
 ## Phase 5: The claim page and the live steps
 

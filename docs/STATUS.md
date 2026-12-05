@@ -1,6 +1,6 @@
 # Status
 
-The pilot is being built from `docs/PLAN.md`. Phases 1 to 3 are done.
+The pilot is being built from `docs/PLAN.md`. Phases 1 to 4 are done.
 
 ## What's built
 
@@ -13,8 +13,12 @@ The pilot is being built from `docs/PLAN.md`. Phases 1 to 3 are done.
   - `run(claim_id, thread_id)` starts the claim, fetches its system prompt from the backend, streams the run and posts each step (thinking, tool calls, tool results, the final reply) to the backend
   - Five tools, all through the backend's API: `get_claim`, `get_policy`, `get_customer`, `decide_claim` and `pay_claim`. The last two are fixed to the claim being worked
   - The model is `openai/gpt-6-luna` with low reasoning effort, or the model in `MODEL_NAME`, such as `openrouter/free`
-- `dashboard/`: still the skeleton's page that shows whether the backend is up
-- `e2e/`: one test of that page
+- `dashboard/`: React and Vite in UnderCover's brand, in light and dark mode. It refreshes every two seconds and routes by hash
+  - `#/`: the queue, with a count for each state and every claim in queue order
+  - `#/claims/CLM-1001`: the claim's id, state and summary
+  - `#/instructions`: the agent's instructions and the policy wording, read only
+  - A notice when the backend isn't responding
+- `e2e/`: Playwright tests on their own servers (backend on port 8001 with a fresh database in the temp folder, dashboard on port 5174), so they never touch the database `npm run dev` uses
 
 ## How to run it
 
