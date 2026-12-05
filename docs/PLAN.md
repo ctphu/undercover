@@ -134,13 +134,13 @@ Builds the page a handler opens to see a claim in full, the agent's decision and
 
 Success criteria:
 
-- [ ] `vitest` tests cover each part of the claim page: a waiting claim, a claim in progress with steps, a decided and paid claim, and a claim waiting for sign-off
-- [ ] `e2e/claim.spec.ts` acts as the agent through the API and checks what the page shows:
-  - [ ] It starts CLM-1001 and posts steps, and the page shows "In progress" and the steps without a reload
-  - [ ] It approves CLM-1001 at $420.00 and pays it, and the page shows "Decided", "Approve", "$420.00", the reasons, the policy section and "Paid $420.00"
-  - [ ] It approves CLM-1003 at $3,800.00, and its payment is refused. The page shows "Waiting for sign-off" and "Payment held for a handler's sign-off", and the queue shows the same
-- [ ] With the Playwright MCP server, CLM-1001's page, after the Phase 3 run, shows the live agent's real decision and its steps
-- [ ] `npm run check:ts` and `npm run e2e` pass, and `docs/STATUS.md` is updated
+- [x] `vitest` tests cover each part of the claim page: a waiting claim, a claim in progress with steps, a decided and paid claim, and a claim waiting for sign-off
+- [x] `e2e/claim.spec.ts` acts as the agent through the API and checks what the page shows:
+  - [x] It starts CLM-1001 and posts steps, and the page shows "In progress" and the steps without a reload
+  - [x] It approves CLM-1001 at $420.00 and pays it, and the page shows "Decided", "Approve", "$420.00", the reasons, the policy section and "Paid $420.00"
+  - [x] It approves CLM-1003 at $3,800.00, and its payment is refused. The page shows "Waiting for sign-off" and "Payment held for a handler's sign-off", and the queue shows the same
+- [x] With the Playwright MCP server, CLM-1001's page, after the Phase 3 run, shows the live agent's real decision and its steps
+- [x] `npm run check:ts` and `npm run e2e` pass, and `docs/STATUS.md` is updated
 
 ## Phase 6: The pilot end to end
 

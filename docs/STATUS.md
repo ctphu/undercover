@@ -1,6 +1,6 @@
 # Status
 
-The pilot is being built from `docs/PLAN.md`. Phases 1 to 4 are done.
+The pilot is being built from `docs/PLAN.md`. Phases 1 to 5 are done.
 
 ## What's built
 
@@ -15,7 +15,7 @@ The pilot is being built from `docs/PLAN.md`. Phases 1 to 4 are done.
   - The model is `openai/gpt-6-luna` with low reasoning effort, or the model in `MODEL_NAME`, such as `openrouter/free`
 - `dashboard/`: React and Vite in UnderCover's brand, in light and dark mode. It refreshes every two seconds and routes by hash
   - `#/`: the queue, with a count for each state and every claim in queue order
-  - `#/claims/CLM-1001`: the claim's id, state and summary
+  - `#/claims/CLM-1001`: the claim in full (story, items, documents), its policy and claim history, the decision with its reasons, policy section and payment state, and the agent's steps as it works
   - `#/instructions`: the agent's instructions and the policy wording, read only
   - A notice when the backend isn't responding
 - `e2e/`: Playwright tests on their own servers (backend on port 8001 with a fresh database in the temp folder, dashboard on port 5174), so they never touch the database `npm run dev` uses
