@@ -16,16 +16,16 @@ from agent import tools
 
 load_dotenv(override=True)
 
-OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
 DEFAULT_MODEL = "openai/gpt-6-luna"
 
 
 def model() -> ChatOpenAI:
-    """Return the model named in MODEL_NAME, or GPT-6 Luna by default."""
-    name = os.getenv("MODEL_NAME")
+    """Return the model in OPENROUTER_MODEL or MODEL_NAME, or GPT-6 Luna by default."""
+    name = os.getenv("OPENROUTER_MODEL") or os.getenv("MODEL_NAME")
     return ChatOpenAI(
         model=name or DEFAULT_MODEL,
-        base_url=OPENROUTER_BASE_URL,
+        base_url=os.getenv("OPENROUTER_BASE_URL") or DEFAULT_BASE_URL,
         api_key=SecretStr(os.environ["OPENROUTER_API_KEY"]),
         reasoning_effort=None if name else "low",
     )

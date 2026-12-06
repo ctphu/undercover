@@ -104,8 +104,20 @@ def test_instructions_come_from_the_backend():
 
 def test_model_name(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    monkeypatch.delenv("OPENROUTER_MODEL", raising=False)
     monkeypatch.delenv("MODEL_NAME", raising=False)
     assert main.model().model_name == "openai/gpt-6-luna"
     assert main.model().reasoning_effort == "low"
     monkeypatch.setenv("MODEL_NAME", "openrouter/free")
     assert main.model().model_name == "openrouter/free"
+    assert main.model().reasoning_effort is None
+    monkeypatch.setenv("OPENROUTER_MODEL", "qwen/qwen3-32b")
+    assert main.model().model_name == "qwen/qwen3-32b"
+
+
+def test_base_url(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    monkeypatch.delenv("OPENROUTER_BASE_URL", raising=False)
+    assert main.model().openai_api_base == "https://openrouter.ai/api/v1"
+    monkeypatch.setenv("OPENROUTER_BASE_URL", "http://localhost:11434/v1")
+    assert main.model().openai_api_base == "http://localhost:11434/v1"

@@ -13,6 +13,7 @@ The pilot from `docs/SPEC.md` is built, following `docs/PLAN.md`.
   - `run(claim_id, thread_id)` starts the claim, fetches its system prompt from the backend, streams the run and posts each step (thinking, tool calls, tool results, the final reply) to the backend
   - Five tools, all through the backend's API: `get_claim`, `get_policy`, `get_customer`, `decide_claim` and `pay_claim`. The last two are fixed to the claim being worked
   - The model is `openai/gpt-6-luna` with low reasoning effort, or the model in `MODEL_NAME`, such as `openrouter/free`
+  - Settings in `.env`: `OPENROUTER_API_KEY`, `OPENROUTER_BASE_URL` (OpenRouter by default) and `OPENROUTER_MODEL`, which overrides `MODEL_NAME`
 - `dashboard/`: React and Vite in UnderCover's brand, in light and dark mode. It refreshes every two seconds and routes by hash
   - `#/`: the queue, with a count for each state and every claim in queue order
   - `#/claims/CLM-1001`: the claim in full (story, items, documents), its policy and claim history, the decision with its reasons, policy section and payment state, and the agent's steps as it works
